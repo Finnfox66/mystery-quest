@@ -1,7 +1,7 @@
 # RULES_ANALYSIS.md
 
-Rules analysis of **Pokémon Mystery Quest** v0.9.6.2
-([the 0.9.6.2 ruleset export](<../rules/Mystery Quest ruleset 0_9_6_2.md>)). This document analyzes the
+Rules analysis of **Pokémon Mystery Quest** v0.9.6.5
+([the 0.9.6.5 ruleset export](<../rules/Mystery Quest ruleset 0_9_6_5.md>)). This document analyzes the
 current ruleset version only — it contains no version history or iteration log: findings
 resolved in the ruleset are removed and recorded in condensed form under "Resolved
 findings" in [the design decision log](DESIGN_DECISIONS.md), and changelogs between release versions live in
@@ -27,14 +27,18 @@ C, E) and never reused — a resolved ID's record lives under "Resolved findings
 
 ## 1. Scope and method
 
-- Every section of [the 0.9.6.2 ruleset export](<../rules/Mystery Quest ruleset 0_9_6_2.md>) was read in full.
+- Every section of [the 0.9.6.5 ruleset export](<../rules/Mystery Quest ruleset 0_9_6_5.md>) was read in full; the delta against 0.9.6.4 was diffed line by line and each change evaluated.
 - All checkable numerical claims were verified programmatically (exact d20 enumeration and
   dynamic programming, run in a sandbox):
   - **Percentage Tests** reproduce official chances exactly for every 5% step from 0% to
     100% (modifier = +10 − 1 per missing full 5%; `d20 + m > 10` succeeds on `10 + m` of 20
     faces). All five documented examples (100/85/50/30/10%) are exact.
-  - **Level formula** `(X * 1.5) + 5` rounded up matches the documented table for all seven
-    listed values of X (0→5, 5→13, 10→20, 25→43, 40→65, 50→80, 60→95).
+  - **Level formula** (0.9.6.4): level = sum of all Progress Modifiers (Bonus stats excluded),
+    minimum 1 — `max(1, Y)` over the 18 non-Bonus stats. The conversion table and its new
+    sessions column verified programmatically by optimal AP distribution: 0→1 (0 AP, 0
+    sessions), 5→5 (5, 3), 10→10 (10, 5), 25→25 (32, 16), 40→40 (66, 33), 50→50 (96, 48),
+    60→60 (132, 66), 100→100 (330, 165) — all exact. (The 0.9.6.3 formula/table mismatch was
+    D1, resolved in 0.9.6.4 and recorded in [the design decision log](DESIGN_DECISIONS.md).)
   - **Minimum Advancement Point cost** table verified by exhaustive optimal distribution of
     X Progress Modifiers over 6 Core stats (cost of raising one stat to v is v(v+1)/2):
     5→5, 10→14, 25→65, 40→154, 50→234, 60→330 all exact. The 170-session campaign budget
@@ -49,8 +53,10 @@ C, E) and never reused — a resolved ID's record lives under "Resolved findings
     four indirect conversions (Seismic Toss, Fly, Trick Room, Stealth Rock). Stealth Rock's
     values (Shape Size 5 m, Range 15 m, Ranged placement) match the Status rows of the AoE
     conversion table.
-  - **Seismic Toss cap**: Power = half the user's level (rounded up), max 30, is reached at
-    X = 36 total Progress Modifiers (level 59). (The cap was 20 at X = 23 until 0.9.6.1.)
+  - **Seismic Toss cap**: Power = half the user's level (rounded up), max 30. Under the
+    0.9.6.4 level rule (level = max(1, total non-Bonus PMs)) it binds at Y = 59 (level 59,
+    128 AP, 64 sessions); Night Shade's full-level cap binds at Y = 30 (level 30, 42 AP,
+    21 sessions). Verified programmatically.
   - **STAB rule** (0.9.6.2): one set of Power Dice for a matching type, or a d6 when the
     Move's Power has no Power Dice — verified against the Power section text.
   - **Hit chance at parity**: a 100%-accuracy damaging Move with (Sp.) Attack 6 vs Speed 6
@@ -67,8 +73,8 @@ C, E) and never reused — a resolved ID's record lives under "Resolved findings
 ## 2. What already works well
 
 - The conversion math is exact: Percentage Tests map official % chances onto the d20 with
-  zero distortion, and the advancement/level/Power/PP tables are internally consistent —
-  all verified programmatically.
+  zero distortion, and the advancement/Power/PP tables are internally consistent —
+  all verified programmatically (the level table's AP column too; its level column is D1).
 - "Exceeds, not meets-or-exceeds" and "halves round up" are stated once as global logic and
   honored everywhere exceptions occur (jumping rounds down, and it says so).
 - The Stance system (choose per round, hidden for NPCs, Protect Stance replacing the
@@ -91,7 +97,8 @@ C, E) and never reused — a resolved ID's record lives under "Resolved findings
 
 ### 3.1 Rules defects — contradictions in the text
 
-None open.
+None open. (D1, the 0.9.6.3 Levels formula/table mismatch, was resolved in 0.9.6.4 — recorded
+under "Resolved findings" in [the design decision log](DESIGN_DECISIONS.md).)
 
 ### 3.2 Ambiguities — likely to cause table disputes
 
@@ -167,6 +174,9 @@ notation is defined; the bare abbreviations are not).
 define "Initiative modifier = Speed". The two are equivalent (Initiative rolls are on the
 unmodified-values list, so no modifier ever applies), but using the derived-value name in
 the roll formula would be terminologically consistent.
+(E5, the Basic attack "learnt Move" wording, was resolved in 0.9.6.5, and E6, the character
+sheet's stale level formula, was synced in the same pass — both recorded under "Resolved
+findings" in [the design decision log](DESIGN_DECISIONS.md).)
 
 Per repo convention, Google-Docs export artifacts in the file (escaped `\+`/`\=`/`\.`,
 vertical tabs inside table cells, ToC page numbers, the "0.9.5+" byline placeholder) are
@@ -184,7 +194,8 @@ deliberately **not** listed; they belong to the source document's deferred layou
 
 ## 5. Overall assessment
 
-No open defects or ambiguities remain: the To-Hit rule makes a natural 20 always hit and a
+No open defects or ambiguities remain (D1 was resolved in 0.9.6.4): the To-Hit rule makes a
+natural 20 always hit and a
 Critical Hit; modifier propagation to derived values is defined once in the "Unmodified
 values" list (Base Evasion and Movement Range intentionally receive Speed modifiers;
 Initiative rolls, Move Ranges/Shape Sizes and PP never do); True Damage is untyped unless

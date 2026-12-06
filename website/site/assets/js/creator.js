@@ -103,7 +103,9 @@ const finalStat = (c, s) => {
 
 function derived(c) {
   const H = finalStat(c, "health"), A = finalStat(c, "attack"), SA = finalStat(c, "specialAttack"), SP = finalStat(c, "speed");
-  const prog = CORE_STATS.reduce((a, s) => a + (c.coreStats[s]?.progress || 0), 0);
+  // Level: sum of all Progress Modifiers (Bonus stats excluded), minimum 1 (ruleset 0.9.6.4+)
+  const prog = [c.coreStats, c.knowledgeStats, c.socialStats].reduce(
+    (a, store) => a + Object.values(store || {}).reduce((b, st) => b + (st?.progress || 0), 0), 0);
   // Advancement Points spent: raising one stat's Progress Modifier to v costs v*(v+1)/2 AP in total (ruleset)
   const apCost = (p) => (p * (p + 1)) / 2;
   let apSpent = 0;
@@ -116,7 +118,7 @@ function derived(c) {
     maxPP: Math.ceil((H + A + SA) / 2),
     movement: Math.ceil(SP / 2),
     baseEvasion: 12 + SP,
-    level: Math.ceil(prog * 1.5) + 5,
+    level: Math.max(1, prog),
     apSpent,
   };
 }

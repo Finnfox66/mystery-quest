@@ -964,3 +964,32 @@ F-numbers; newer records keep the category-prefixed IDs of the current [the rule
   one set of Power Dice, or a d6 if the Move’s Power has no Power Dice (level-based,
   HP-based, counter-based Power). Verified minimal: +3.5 average, ≈ 12% on a cap-30 level
   Move, vs +35–37% for a standard full die set; negligible on Counter-style Moves.
+- **D1 — Levels formula vs. its own conversion table (resolved in 0.9.6.4).** In 0.9.6.3 the
+  Levels section stated `(X * 1.5) + 1` rounded up while its table matched
+  `max(1, ceil(X * 1.5))` — off by one for every X > 0 (verified for all seven rows).
+  Resolved in 0.9.6.4 by redefining level as the sum of all Progress Modifiers (Bonus stats
+  excluded), minimum 1 — level = max(1, Y) over the 18 non-Bonus stats — with the table and a
+  new sessions column matching exactly (verified by optimal AP distribution: 0/5/10/32/66/
+  96/132/330 AP → 0/3/5/16/33/48/66/165 sessions). Author decision: levels now describe
+  overall progression, not only combat effectiveness (the Levels intro was reworded
+  accordingly). Level-based Power Moves (Seismic Toss, Night Shade) are not adjusted per
+  Move; they follow the level, so under the new rule their caps bind at Y = 59 (level 59,
+  128 AP) and Y = 30 (level 30, 42 AP).
+- **E5 — "learnt Moves" vs "prepared" wording after the Move-learning rework (resolved in
+  0.9.6.5).** The 0.9.6.3 rework left Basic attack described as "not a learnt Move" while the
+  starting-Moves intro listed it among learnt Moves. Resolved in 0.9.6.5 by dropping the
+  "does not count as a learnt Move" clause in both places: Basic attack is now simply a
+  learnt Move that is always prepared and doesn't count towards the maximum of 4 prepared
+  Moves (NPCs likewise get 0–4 Moves in addition to Basic attack). The library/prepared
+  terminology is now consistent throughout.
+- **E6 — character sheet level formula stale after the level-rule change (resolved in the
+  0.9.6.5 pass).** The workbook's Level cells still computed `(sum of Core Progress * 1.5) + 5`
+  (Character!L18, NPC!K16). Updated to the 0.9.6.4 rule: Character
+  `=MAX(1,SUM(E9:E14,E16:E23,E25:E28))` (all non-Bonus Progress Modifiers, minimum 1; Bonus
+  rows excluded), NPC `=MAX(1,SUM(F10:F15,F18:F25,F28:F31))` (all non-Bonus stat totals, keeping
+  that sheet's existing totals basis), with matching label text. Verified by full old-vs-new
+  diff: only the four intended cells changed; formula counts, data validations, merged ranges
+  and cell styles identical. The website character creator's level (creator.js `derived()`)
+  was updated to `Math.max(1, <sum of non-Bonus progress>)`, and the website preview PNG is
+  re-synced from `rules/Character sheet/` by update-ruleset.mjs. The PDF/PNG exports under
+  `rules/Character sheet/` remain the author's to re-export from the source sheet.

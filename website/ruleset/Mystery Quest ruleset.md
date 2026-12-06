@@ -1,7 +1,7 @@
 # Mystery Quest ruleset
 
 TTRPG ruleset for Mystery Dungeon and other Pokémon-only adventures.  
-By **u/Finnfox66**, version 0.9.6.2
+By **u/Finnfox66**, version 0.9.6.5
 
 ## Description
 
@@ -104,6 +104,23 @@ In addition to their stats, characters have additional values for combat purpose
 - **Base Evasion** = 12 + Speed  
 - **Initiative modifier** = Speed
 
+### Levels
+
+In this ruleset, unlike in the official video games, levels are used to describe the overall progress and effectiveness of a character instead of only their combat effectiveness. Character’s level is derived from the **sum of their Progress Modifiers**, with the minimum of 1. Progress Modifiers of Bonus stats are excluded when defining the level of a character.
+
+**Examples for level conversions**
+
+| Total sum of Progress Modifiers | Level | Minimum Advancement Point cost for reaching the level | Minimum amount of sessions for reaching the level |
+| :---- | :---- | :---- | :---- |
+| 0 | 1 | 0 | 0 |
+| 5 | 5 | 5 | 3 |
+| 10 | 10 | 10 | 5 |
+| 25 | 25 | 32 | 16 |
+| 40 | 40 | 66 | 33 |
+| 50 | 50 | 96 | 48 |
+| 60 | 60 | 132 | 66 |
+| 100 | 100 | 330 | 165 |
+
 ### Bonus stats
 
 Bonus stats represent custom topics that a character is especially knowledgeable of, and they give their bonus to every test that is about the custom topic. The game master needs to confirm the validity of these custom topics when they are given to characters to prevent them from being too broad. New bonus stats can be added without cost, as they start from a base value of 0. Bonus stats can only be paired with Knowledge or Social stats. They can never be added to Core stats, nor can multiple Bonus stats be used together on a single test.
@@ -133,7 +150,7 @@ In a basic test, no result from the die is an automatic success or failure.
 
 ### Percentage Tests
 
-**Percentage Tests** are used for resolving random chances that are handled using percentage values in the official video games. These include primarily the chances of Moves hitting their targets and causing secondary effects to them.
+**Percentage Tests** are used for resolving random chances that are handled using percentage values in the official video games. These include primarily the chances of Status Moves hitting their targets and the chances of Physical and Special Moves causing secondary effects to their targets.
 
 Like an ordinary test, Percentage Test consists of a roll of d20 and a Difficulty Class (DC). But in a Percentage Test, the DC is 10, and a modifier is applied to the roll based on the percentage chance. The modifier is determined by taking +10 and reducing it by 1 for each missing full 5% of chance in the official percentage value.
 
@@ -214,25 +231,21 @@ Type immunities still reduce all damage taken from a Move with a matching type t
 
 ***For example**, Eevee is Normal type and therefore has a type Weakness against Fighting (x2 in the official rules, meaning that the character has -4 to their Defense Power against Moves of the type) and type immunity against Ghost (x0 in the official rules, meaning that Moves of the type don’t damage the character).*
 
-### Starting Moves and learning new Moves
+### Learning new Moves
 
-In a standard campaign, all player characters start the game with one learnt Move chosen from the official list of egg Moves available to the character’s species in addition to a “Basic attack” Move that every character has by default. The maximum amount of learnt Moves a character can have is 4 (“Basic attack” does not count as a learnt Move).
+In a standard campaign, all player characters start the game with the following Moves as learnt Moves:
 
-To use the official sources to determine which Moves a Pokémon can learn, a character’s official level is determined using the formula **(X * 1.5) + 5**, where X is the total sum of the Progress Modifiers of the character’s Core stats and the final result is rounded up.
+- One learnt Move chosen from the official list of egg Moves available to the character’s species.  
+- All Moves that the character’s species can already learn in the official video games at the character’s starting level.  
+- “Basic attack” Move that every character has by default.
 
-**Examples for level conversions**
+Characters can learn any number of Moves, but they can have only 4 of their learnt Moves prepared at any time. Moves can be used only when they are prepared. The “Basic attack” Move is always prepared, but doesn’t count towards the maximum of 4 prepared Moves.
 
-| Total sum of the Progress Modifiers of Core stats | Official level | Minimum Advancement Point cost for reaching the level |
-| :---- | :---- | :---- |
-| 0 | 5 | 0 |
-| 5 | 13 | 5 |
-| 10 | 20 | 14 |
-| 25 | 43 | 65 |
-| 40 | 65 | 154 |
-| 50 | 80 | 234 |
-| 60 | 95 | 330 |
+A character can learn Moves that are available to the species according to official sources. Moves that can be learnt by leveling up are learnt when their level requirements are met. The process of learning Moves that can be learnt through TMs in the official games is up to the game master to decide. Learning such a Move could require for example the help of a proficient non-player instructor character, or simply dedicated learning through trial and error.
 
-The process of learning new Moves is determined by the game master, but the general recommendation is that learning a new Move should not happen by itself. A new Move could be either learnt through trial and error or taught by a proficient instructor character. It’s generally a good idea to include non-player battle instructor characters in the game world and to use those characters to explain what Moves are available to the player characters and what the requirements are for learning them. Such characters can also replace TMs and TRs.
+When a character learns a new Move, they can immediately decide to prepare the newly learnt Move. If doing so would lead to the character having more than 4 learnt Moves prepared, they can immediately unprepare one of their Moves to make room for the newly learnt Move.
+
+Characters can also change their list of prepared Moves freely during resting (see “Rest and recovery”), using their library of learnt Moves.
 
 ### Increasing stats with Advancement Points
 
@@ -269,7 +282,8 @@ All player characters can choose 2 Abilities for their characters from the list.
 
 - **Specialized:** You gain a +2 bonus to any one Knowledge, Social, or custom Bonus stat. You can select this Ability multiple times, choosing a different stat each time.  
 - **Resourceful:** Your Maximum Power Points (Max PP) increases by 4.  
-- **Secret Power:** You gain a STAB bonus to one additional type.
+- **Secret Power:** You gain a STAB bonus to one additional type.  
+- **Technician:** Your "Basic attack" deals 6 + d6 damage instead of 4 + d4.
 
 #### Anatomy & Mobility
 
@@ -292,11 +306,11 @@ All player characters can choose 2 Abilities for their characters from the list.
 
 #### Tactical & Utility
 
-- **Technician:** Your "Basic attack" deals 6 + d6 damage instead of 4 + d4.  
 - **Prankster:** Your Status Moves gain the Priority keyword.  
 - **Healer:** You always have access to a special Single-target Melee Move called “Heal” that restores an amount of HP to the target equal to two times their Health (Health * 2). This Move is used as a Main Action and costs 3 PP.  
-- **Form Change:** As a Main Action, you can switch to an alternate form, swapping between two forms. Both forms have their own Core stat Base Values, typing, and second Ability (both forms have “Form Change”). Currently lost HP carries over when swapping forms.  
-- **Weather Setter:** Once per Long Rest, you can change the local weather in your area to a specific weather condition for 1 hour. The specific weather condition is chosen from Harsh Sunlight, Rain, Sandstorm, Snow and Fog when selecting this Ability.
+- **Weather Setter:** Once per Long Rest, you can change the local weather in your area to a specific weather condition for 1 hour. The specific weather condition is chosen from Harsh Sunlight, Rain, Sandstorm, Snow and Fog when selecting this Ability.  
+- **Unconventional:** Your Attack and Special attack Base Values are swapped.  
+- **Form Change:** As a Main Action, you can switch to an alternate form, swapping between two forms. Both forms have their own Core stat Base Values, typing, and second Ability (both forms have “Form Change”). Currently lost HP carries over when swapping forms.
 
 #### Pokémon-specific
 
@@ -370,7 +384,7 @@ By default, True Damage doesn’t have a type, even if it is caused by a Move th
 
 #### Tests for applying secondary effects
 
-If Physical or Special Moves have secondary effects in addition to their Power that rely on percentage chances in the official games, Percentage Tests are used to see if those effects are applied.
+If Physical or Special Moves have secondary effects in addition to their Power that rely on percentage chances in the official video games, Percentage Tests are used to see if those effects are applied.
 
 There are also additional rules for **Area of Effect (AoE)** Moves:
 
@@ -508,7 +522,7 @@ An AoE Move does not affect the user of the Move unless the user wants it to.
 
 #### Basic attack
 
-Every character always has access to a Move called a “Basic attack” that is a Single-target Move with PP cost 0, Accuracy +10, Power 4 + d4 (plus 1d4 if STAB applies). The user can freely decide if the Move is a Physical Melee Move (with the Range of 1 m and includes one free Movement Action) or a Special Ranged Move (with the Range of 20 m + 2x (Sp.) Attack) when using it. Additionally, the type of the Move can be any one of the using character’s types. This Move is not counted towards how many learnt Moves a character has.
+Every character always has access to a Move called a “Basic attack” that is a Single-target Move with PP cost 0, Accuracy +10, Power 4 + d4 (plus 1d4 if STAB applies). The user can freely decide if the Move is a Physical Melee Move (with the Range of 1 m and includes one free Movement Action) or a Special Ranged Move (with the Range of 20 m + 2x (Sp.) Attack) when using it. Additionally, the type of the Move can be any one of the using character’s types. The Move is always prepared, but doesn’t count towards the maximum of 4 prepared Moves.
 
 Basic attack replaces low-level Moves with official Power value of 40 like “Tackle” and “Ember”. However, this does not prevent characters from having such Moves in addition to “Basic attack” if they want to get more type coverage.
 
@@ -756,6 +770,8 @@ To recover lost HP and to recover PP, characters can perform either a Short Rest
 **Long Rest** consists of 8 hours of sleep. It restores all lost HP and heals Severe Damage equal to the character’s **Health**. It also restores all used PP. If the sleep is interrupted for a short period of time, the timer is also interrupted but the rest can be continued later. A character performing a Long Rest is always counted as healing damage from themselves as if they were having consecutive Short Rests, so if their rest is interrupted by a battle, damage is immediately healed from them according to the duration of the rest that they already got.
 
 Being unconscious counts as sleeping and therefore as resting.
+
+When a character is resting, they can change their list of prepared Moves freely using their library of learnt Moves.
 
 ### Starvation and Sleep Deprivation
 
